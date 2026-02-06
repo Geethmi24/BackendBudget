@@ -168,15 +168,6 @@ exports.autoCancelExpiredOrders = async (req, res) => {
       } catch(e){console.error('Could not create notification', e);}
     }
     
-    return res.status(200).json({ 
-      success: true, 
-      message: `Auto-cancelled ${cancelledOrderIds.length} expired orders`,
-      cancelledCount: cancelledOrderIds.length,
-      cancelledOrderIds
-    });
-  } catch (err) {
-    console.error('autoCancelExpiredOrders error', err);
-    return res.status(500).json({ success: false, message: 'Server error', error: err.message });
-  }
+     
 };
 
